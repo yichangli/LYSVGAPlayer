@@ -46,14 +46,14 @@ final class LYSVGABenchmarkTests: XCTestCase {
         let warmupIterations = 3
         let measuredIterations = 30
 
-        for _ in 0..<warmupIterations {
+        for _ in 0 ..< warmupIterations {
             _ = try await measureFirstPlayable(data: selectedFixture.data, size: size)
         }
 
         var measurements: [FirstPlayableMeasurement] = []
         measurements.reserveCapacity(measuredIterations)
         var peakResidentBytes = residentMemoryBytes()
-        for _ in 0..<measuredIterations {
+        for _ in 0 ..< measuredIterations {
             measurements.append(try await measureFirstPlayable(data: selectedFixture.data, size: size))
             peakResidentBytes = max(peakResidentBytes, residentMemoryBytes())
         }
@@ -90,7 +90,7 @@ final class LYSVGABenchmarkTests: XCTestCase {
         var peakResidentBytes = residentMemoryBytes()
         var layerCount = 0
 
-        for _ in 0..<iterations {
+        for _ in 0 ..< iterations {
             let wallStart = ContinuousClock.now
             let cpuStart = processCPUSeconds()
             let renderer = LYSVGARenderer()
@@ -143,7 +143,7 @@ final class LYSVGABenchmarkTests: XCTestCase {
         let wallStart = ContinuousClock.now
         let cpuStart = processCPUSeconds()
 
-        for index in 0..<iterations {
+        for index in 0 ..< iterations {
             let frameStart = ContinuousClock.now
             context.clear(CGRect(origin: .zero, size: size))
             context.saveGState()
@@ -216,7 +216,7 @@ private extension LYSVGABenchmarkTests {
         let cpuStart = processCPUSeconds()
         var peakResidentBytes = residentMemoryBytes()
 
-        for index in 0..<iterations {
+        for index in 0 ..< iterations {
             _ = try autoreleasepool { try LYSVGAFormatDecoder.decode(data) }
             if index.isMultiple(of: 2) {
                 peakResidentBytes = max(peakResidentBytes, residentMemoryBytes())

@@ -13,7 +13,7 @@ struct HeadwearListUser: Hashable, Sendable {
             "Indigo", "Jordan", "Kai", "Logan", "Morgan", "Nova", "Parker", "Quinn",
         ]
         let statuses = ["Online", "In a room", "Listening", "Available"]
-        return (0..<200).map { index in
+        return (0 ..< 200).map { index in
             HeadwearListUser(
                 id: index,
                 displayName: "\(names[index % names.count]) \(index + 1)",
@@ -109,7 +109,7 @@ enum HeadwearListAssetRepository {
         var iterator = Array(descriptors.enumerated()).makeIterator()
         var outcomes: [Outcome] = []
         await withTaskGroup(of: Outcome.self) { group in
-            for _ in 0..<min(3, descriptors.count) {
+            for _ in 0 ..< min(3, descriptors.count) {
                 guard let item = iterator.next() else { break }
                 addLoadTask(item, loader: loader, to: &group)
             }

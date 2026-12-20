@@ -987,14 +987,14 @@ private extension LYSVGARendererTests {
             rect: LYSVGARect(x: 0, y: 0, width: 10, height: 20),
             color: LYSVGAColor(red: 1, green: 1, blue: 1, alpha: 1)
         )
-        let content = (0..<contentCount).map { index in
+        let content = (0 ..< contentCount).map { index in
             LYSVGASprite(
                 imageKey: "red\(index)",
                 frames: [frame(width: 20, height: 20)],
                 matteKey: index == 0 ? "mask.matte" : "mask"
             )
         }
-        let images = Dictionary(uniqueKeysWithValues: (0..<contentCount).map { ("red\($0).png", red) })
+        let images = Dictionary(uniqueKeysWithValues: (0 ..< contentCount).map { ("red\($0).png", red) })
         return try makeVideo(width: 20, height: 20, images: images, sprites: [matte] + content)
     }
 
@@ -1059,8 +1059,8 @@ private extension LYSVGARendererTests {
         var minimumY = image.height
         var maximumX = -1
         var maximumY = -1
-        for y in 0..<image.height {
-            for x in 0..<image.width {
+        for y in 0 ..< image.height {
+            for x in 0 ..< image.width {
                 let offset = (y * image.width + x) * 4
                 guard bytes[offset + 3] > 0 else { continue }
                 minimumX = min(minimumX, x)

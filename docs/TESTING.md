@@ -11,6 +11,18 @@
 | 真机/业务素材 | 实际产品资源、生命周期、听感与持续运行 | 与上游的统一性能比较 |
 | 同环境 Benchmark | 相对上游 2.5.8 的解析、端到端首个可见画面、CPU、内存和帧预算 | 其他设备或业务负载的绝对表现 |
 
+## SwiftFormat
+
+本地与 CI 统一使用 SwiftFormat 0.64.8（上游提交
+`907437ed88aae927eb2c29b9aeeeb203b5ae40ef`）。入口脚本校验官方 macOS release ZIP 的 SHA-256 和二进制版本。
+
+```bash
+scripts/swiftformat.sh Sources Tests Demo Benchmarks Package.swift --lint --cache ignore
+```
+
+仅启用基础排版规则，保留原作者版权与许可说明。Swift tools 6.2、Swift 6 语言模式和最低 iOS 16 要求保持现有配置。
+`Sources/LYSVGAPlayer/Format/Protobuf/svga.pb.swift` 是上游生成文件，排除在格式化范围之外，`svga.proto` 与生成绑定均保留原始字节。
+
 ## 自动测试
 
 选择已安装的 iOS Simulator：

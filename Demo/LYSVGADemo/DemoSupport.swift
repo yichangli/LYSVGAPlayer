@@ -36,14 +36,14 @@ enum DemoSupport {
 
     static var localAssets: [DemoLocalAsset] {
         guard let documentsURL = FileManager.default.urls(
-            for: .documentDirectory,
-            in: .userDomainMask
-        ).first,
-            let urls = try? FileManager.default.contentsOfDirectory(
-                at: documentsURL,
-                includingPropertiesForKeys: [.isRegularFileKey],
-                options: [.skipsHiddenFiles]
-            ) else {
+                  for: .documentDirectory,
+                  in: .userDomainMask
+              ).first,
+              let urls = try? FileManager.default.contentsOfDirectory(
+                  at: documentsURL,
+                  includingPropertiesForKeys: [.isRegularFileKey],
+                  options: [.skipsHiddenFiles]
+              ) else {
             return []
         }
         return urls

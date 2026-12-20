@@ -405,10 +405,10 @@ extension HeadwearListViewController: UITableViewDataSource, UITableViewDelegate
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(
-            withIdentifier: HeadwearListCell.reuseIdentifier,
-            for: indexPath
-        ) as? HeadwearListCell,
-            let asset = asset(forRow: indexPath.row) else {
+                  withIdentifier: HeadwearListCell.reuseIdentifier,
+                  for: indexPath
+              ) as? HeadwearListCell,
+              let asset = asset(forRow: indexPath.row) else {
             return UITableViewCell(style: .default, reuseIdentifier: nil)
         }
         cell.configure(user: users[indexPath.row], asset: asset)

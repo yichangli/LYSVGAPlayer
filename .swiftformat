@@ -1,0 +1,7 @@
+# Swift 6 language mode. Format layout only and preserve attribution.
+--swiftversion 6.0
+--indent 4
+--linebreaks lf
+--rules linebreaks,indent,trailingSpace,consecutiveBlankLines,consecutiveSpaces,spaceAroundBraces,spaceInsideBraces,spaceAroundParens,spaceInsideParens,spaceAroundBrackets,spaceInsideBrackets,spaceAroundOperators,spaceAroundComments,spaceInsideComments,linebreakAtEndOfFile
+# The vendored generated Protobuf binding must remain byte-identical to upstream.
+--exclude .build,Sources/LYSVGAPlayer/Format/Protobuf/svga.pb.swift,**/Generated/**,**/*.xcodeproj/**,**/*.xcworkspace/**

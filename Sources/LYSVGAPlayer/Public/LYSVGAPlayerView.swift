@@ -105,7 +105,7 @@ private final class LYSVGADynamicImageCoordinator {
             guard let response = output.1 as? HTTPURLResponse else {
                 throw LYSVGAError.dynamicImageInvalidResponse(key: key)
             }
-            guard (200..<300).contains(response.statusCode) else {
+            guard (200 ..< 300).contains(response.statusCode) else {
                 throw LYSVGAError.dynamicImageHTTPStatus(key: key, status: response.statusCode)
             }
             return try await LYSVGADynamicImageDecoder.decode(output.0, key: key)
@@ -804,7 +804,7 @@ private extension LYSVGAPlayerView {
 
     func seek(toFrame frame: Int, andPlay: Bool, revision: UInt) {
         guard isCurrent(revision: revision), playbackState != .loading, let video else { return }
-        let range = playbackRange ?? 0...(video.frameCount - 1)
+        let range = playbackRange ?? 0 ... (video.frameCount - 1)
         let target = min(range.upperBound, max(range.lowerBound, frame))
         ensureTimelineForSeeking(video: video, range: range)
         timeline?.seek(toFrame: target)
@@ -922,7 +922,7 @@ private extension LYSVGAPlayerView {
 
     func applyEndBehavior(revision: UInt) -> Bool {
         guard isCurrent(revision: revision), let video else { return false }
-        let range = playbackRange ?? 0...(video.frameCount - 1)
+        let range = playbackRange ?? 0 ... (video.frameCount - 1)
         switch endBehavior {
         case .clear:
             renderer?.display(frame: -1)

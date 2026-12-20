@@ -33,7 +33,7 @@ final class LYSVGAFrameExporterTests: XCTestCase {
         try Data("keep".utf8).write(to: existing)
 
         let urls = try await exporter.exportPNGSequence(
-            frames: 0...1,
+            frames: 0 ... 1,
             to: directory,
             filePrefix: "sample-",
             scale: 1
@@ -75,7 +75,7 @@ final class LYSVGAFrameExporterTests: XCTestCase {
         }
 
         await XCTAssertThrowsErrorAsync(try await exporter.exportPNGSequence(
-            frames: 1...2,
+            frames: 1 ... 2,
             to: TestSupport.temporaryDirectory()
         ))
         await XCTAssertThrowsErrorAsync(try await exporter.exportPNGSequence(

@@ -29,7 +29,7 @@ public final class LYSVGAFrameExporter {
         contentMode: UIView.ContentMode = .scaleAspectFit
     ) throws -> UIImage {
         let outputSize = try validatedOutput(size: size, scale: scale)
-        guard (0..<video.frameCount).contains(frame) else {
+        guard (0 ..< video.frameCount).contains(frame) else {
             throw LYSVGAError.invalidExportConfiguration(
                 "Frame \(frame) is outside 0..<\(video.frameCount)."
             )
@@ -118,7 +118,7 @@ public final class LYSVGAFrameExporter {
     }
 
     private func validatedFrames(_ frames: ClosedRange<Int>?) throws -> ClosedRange<Int> {
-        let range = frames ?? 0...(video.frameCount - 1)
+        let range = frames ?? 0 ... (video.frameCount - 1)
         guard range.lowerBound >= 0, range.upperBound < video.frameCount else {
             throw LYSVGAError.invalidExportConfiguration(
                 "Frame range \(range) is outside 0..<\(video.frameCount)."

@@ -127,14 +127,14 @@ final class LYSVGAPlayerViewTests: XCTestCase {
         let view = LYSVGAPlayerView()
         try await view.setVideo(try makePlayerVideo(fps: 10, frameCount: 6))
 
-        try view.play(range: 2...4)
+        try view.play(range: 2 ... 4)
 
         XCTAssertEqual(view.playbackState, .playing)
         XCTAssertEqual(view.currentFrame, 2)
         XCTAssertEqual(view.currentProgress, 0.4, accuracy: 0.000_001)
         XCTAssertFalse(view.isReversePlayback)
 
-        try view.play(range: 2...4, reverse: true)
+        try view.play(range: 2 ... 4, reverse: true)
 
         XCTAssertEqual(view.currentFrame, 4)
         XCTAssertEqual(view.currentProgress, 0.8, accuracy: 0.000_001)
@@ -174,7 +174,7 @@ final class LYSVGAPlayerViewTests: XCTestCase {
         }
 
         try await view.setVideo(try makePlayerVideo(fps: 10, frameCount: 4))
-        XCTAssertThrowsError(try view.play(range: -1...2)) { error in
+        XCTAssertThrowsError(try view.play(range: -1 ... 2)) { error in
             guard case .invalidPlaybackConfiguration = error as? LYSVGAError else {
                 return XCTFail("Expected invalid playback configuration, got \(error)")
             }
@@ -194,7 +194,7 @@ final class LYSVGAPlayerViewTests: XCTestCase {
         view.delegate = delegate
         view.repeatMode = .count(2)
         try await view.setVideo(try makePlayerVideo(fps: 2, frameCount: 4))
-        try view.play(range: 1...2)
+        try view.play(range: 1 ... 2)
 
         view.tickForTesting(at: 10)
         view.tickForTesting(at: 10.5)
@@ -333,7 +333,7 @@ final class LYSVGAPlayerViewTests: XCTestCase {
             let view = LYSVGAPlayerView()
             view.endBehavior = behavior
             try await view.setVideo(video)
-            try view.play(range: 2...4, reverse: true)
+            try view.play(range: 2 ... 4, reverse: true)
 
             view.stop()
 
@@ -354,7 +354,7 @@ final class LYSVGAPlayerViewTests: XCTestCase {
             let view = LYSVGAPlayerView()
             view.endBehavior = behavior
             try await view.setVideo(video)
-            try view.play(range: 2...4, reverse: true)
+            try view.play(range: 2 ... 4, reverse: true)
             view.tickForTesting(at: 10)
             view.tickForTesting(at: 10.3)
 
@@ -367,7 +367,7 @@ final class LYSVGAPlayerViewTests: XCTestCase {
         let clock = PlayerViewTestClock()
         let view = LYSVGAPlayerView(clockFactory: { _ in clock })
         try await view.setVideo(try makePlayerVideo(fps: 10, frameCount: 10))
-        try view.play(range: 2...8)
+        try view.play(range: 2 ... 8)
         view.tickForTesting(at: 100)
         view.pause()
         let startsBeforeSeek = clock.startCount
@@ -445,7 +445,7 @@ final class LYSVGAPlayerViewTests: XCTestCase {
             }
         )
         try await view.setVideo(try makePlayerVideoWithAudio(fps: 10, frameCount: 10))
-        try view.play(range: 2...8)
+        try view.play(range: 2 ... 8)
         view.tickForTesting(at: 10)
         let playCountBeforeSeek = audioFactory.player.playCount
 

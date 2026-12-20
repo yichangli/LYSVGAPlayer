@@ -113,7 +113,7 @@ struct SwiftUIDemoView: View {
                     get: { controller.currentProgress },
                     set: { controller.seek(toProgress: $0) }
                 ),
-                in: 0...1
+                in: 0 ... 1
             )
             .disabled(controller.video == nil)
 

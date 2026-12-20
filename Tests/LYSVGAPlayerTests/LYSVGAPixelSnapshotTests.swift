@@ -70,7 +70,7 @@ private extension LYSVGAPixelSnapshotTests {
 
         for pixelOffset in stride(from: 0, to: actualBytes.count, by: 4) {
             var pixelDiffers = false
-            for channel in 0..<4 {
+            for channel in 0 ..< 4 {
                 let difference = abs(Int(actualBytes[pixelOffset + channel]) - Int(expectedBytes[pixelOffset + channel]))
                 totalChannelDifference += difference
                 maximumChannelDifference = max(maximumChannelDifference, difference)

@@ -105,7 +105,7 @@ final class LYSVGASwiftUITests: XCTestCase {
         hostingController.loadViewIfNeeded()
         hostingController.view.frame = CGRect(x: 0, y: 0, width: 200, height: 120)
         hostingController.view.layoutIfNeeded()
-        for _ in 0..<5 {
+        for _ in 0 ..< 5 {
             await Task.yield()
             hostingController.view.layoutIfNeeded()
         }
@@ -117,7 +117,7 @@ final class LYSVGASwiftUITests: XCTestCase {
     }
 
     private func video() throws -> LYSVGAVideo {
-        let frames = (0..<3).map { index in
+        let frames = (0 ..< 3).map { index in
             LYSVGAFrame(
                 alpha: 1,
                 layout: LYSVGARect(x: Double(index), y: 0, width: 10, height: 10),

@@ -196,7 +196,7 @@ final class LYSVGAImagePreparerTests: XCTestCase {
             }
         }
 
-        for _ in 0..<100 where await gate.maximumEntrants < 2 {
+        for _ in 0 ..< 100 where await gate.maximumEntrants < 2 {
             try await Task.sleep(for: .milliseconds(2))
         }
         let maximumEntrants = await gate.maximumEntrants

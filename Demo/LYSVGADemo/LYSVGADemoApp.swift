@@ -109,7 +109,7 @@ private struct DeviceBenchmarkRunner {
         var totalWallSeconds = 0.0
         var totalCPUSeconds = 0.0
         var peakResidentBytes = residentMemoryBytes()
-        for _ in 0..<iterations {
+        for _ in 0 ..< iterations {
             let wallStart = CACurrentMediaTime()
             let cpuStart = processCPUSeconds()
             _ = try await loader.load(
@@ -132,13 +132,13 @@ private struct DeviceBenchmarkRunner {
     }
 
     private func benchmarkFirstPlayable(data: Data) async throws -> DeviceBenchmarkResult {
-        for _ in 0..<3 {
+        for _ in 0 ..< 3 {
             _ = try await measureFirstPlayable(data: data)
         }
 
         var measurements: [DeviceFirstPlayableMeasurement] = []
         var peakResidentBytes = residentMemoryBytes()
-        for _ in 0..<30 {
+        for _ in 0 ..< 30 {
             measurements.append(try await measureFirstPlayable(data: data))
             peakResidentBytes = max(peakResidentBytes, residentMemoryBytes())
         }
@@ -201,7 +201,7 @@ private struct DeviceBenchmarkRunner {
         var peakResidentBytes = residentMemoryBytes()
         var layerCount = 0
 
-        for _ in 0..<iterations {
+        for _ in 0 ..< iterations {
             let player = makePlayer()
             let wallStart = CACurrentMediaTime()
             let cpuStart = processCPUSeconds()
@@ -250,7 +250,7 @@ private struct DeviceBenchmarkRunner {
         let wallStart = CACurrentMediaTime()
         let cpuStart = processCPUSeconds()
 
-        for index in 0..<iterations {
+        for index in 0 ..< iterations {
             let frameStart = CACurrentMediaTime()
             context.clear(CGRect(origin: .zero, size: renderSize))
             context.saveGState()

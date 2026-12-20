@@ -16,7 +16,7 @@ final class LYSVGAVectorLayer: CALayer {
 
         self.plan = plan
         resolvedFrameIndices = plan.resolvedFrameIndices
-        shapeLayers = (0..<plan.maximumShapeCount).map { _ in CAShapeLayer() }
+        shapeLayers = (0 ..< plan.maximumShapeCount).map { _ in CAShapeLayer() }
         super.init()
 
         anchorPoint = .zero

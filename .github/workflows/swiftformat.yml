@@ -1,0 +1,19 @@
+name: SwiftFormat
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: SwiftFormat (lint)
+        run: scripts/swiftformat.sh Sources Tests Demo Benchmarks Package.swift --lint --cache ignore
+        env:
+          SWIFTFORMAT_CACHE_DIR: ${{ runner.temp }}/swiftformat

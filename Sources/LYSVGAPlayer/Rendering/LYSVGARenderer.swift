@@ -106,7 +106,7 @@ final class LYSVGARenderer {
         isDisplayingFrame = true
         defer { isDisplayingFrame = false }
         withoutAnimations {
-            guard let video, (0..<video.frameCount).contains(index) else {
+            guard let video, (0 ..< video.frameCount).contains(index) else {
                 currentFrame = nil
                 spriteLayers.forEach { $0.hide() }
                 additionalMatteLayers.forEach { $0.hide() }

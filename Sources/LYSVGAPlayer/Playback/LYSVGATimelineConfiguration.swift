@@ -35,7 +35,7 @@ struct LYSVGATimelineConfiguration: Equatable, Sendable {
             throw LYSVGAError.invalidPlaybackConfiguration("Frame count must be greater than zero.")
         }
 
-        let resolvedRange = frameRange ?? 0...(frameCount - 1)
+        let resolvedRange = frameRange ?? 0 ... (frameCount - 1)
         guard resolvedRange.lowerBound <= resolvedRange.upperBound else {
             throw LYSVGAError.invalidPlaybackConfiguration("Frame range lower bound must not exceed its upper bound.")
         }

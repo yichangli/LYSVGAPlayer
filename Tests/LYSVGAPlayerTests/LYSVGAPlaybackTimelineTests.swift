@@ -19,10 +19,10 @@ final class LYSVGAPlaybackTimelineTests: XCTestCase {
     }
 
     func testConfigurationValidatesFrameRangeAndRepeatCount() throws {
-        XCTAssertThrowsError(try configuration(frameCount: 5, frameRange: -1...2)) {
+        XCTAssertThrowsError(try configuration(frameCount: 5, frameRange: -1 ... 2)) {
             XCTAssertEqual($0 as? LYSVGAError, .invalidPlaybackConfiguration("Frame range must be within 0..<frameCount."))
         }
-        XCTAssertThrowsError(try configuration(frameCount: 5, frameRange: 2...5)) {
+        XCTAssertThrowsError(try configuration(frameCount: 5, frameRange: 2 ... 5)) {
             XCTAssertEqual($0 as? LYSVGAError, .invalidPlaybackConfiguration("Frame range must be within 0..<frameCount."))
         }
         XCTAssertThrowsError(try configuration(frameCount: 5, repeatMode: .count(0))) {
@@ -136,7 +136,7 @@ final class LYSVGAPlaybackTimelineTests: XCTestCase {
         var timeline = LYSVGATimeline(configuration: try configuration(
             fps: 1,
             frameCount: 8,
-            frameRange: 2...4,
+            frameRange: 2 ... 4,
             reverse: true,
             repeatMode: .count(2)
         ))
@@ -155,7 +155,7 @@ final class LYSVGAPlaybackTimelineTests: XCTestCase {
         var finite = LYSVGATimeline(configuration: try configuration(
             fps: 10,
             frameCount: 10,
-            frameRange: 1...3,
+            frameRange: 1 ... 3,
             repeatMode: .count(3)
         ))
         XCTAssertEqual(finite.tick(at: 0).frame, 1)
@@ -164,7 +164,7 @@ final class LYSVGAPlaybackTimelineTests: XCTestCase {
         var forever = LYSVGATimeline(configuration: try configuration(
             fps: 10,
             frameCount: 10,
-            frameRange: 1...3,
+            frameRange: 1 ... 3,
             repeatMode: .forever
         ))
         XCTAssertEqual(forever.tick(at: 0).frame, 1)
@@ -175,7 +175,7 @@ final class LYSVGAPlaybackTimelineTests: XCTestCase {
         var timeline = LYSVGATimeline(configuration: try configuration(
             fps: 2,
             frameCount: 5,
-            frameRange: 3...3,
+            frameRange: 3 ... 3,
             repeatMode: .count(2)
         ))
 
@@ -211,7 +211,7 @@ final class LYSVGAPlaybackTimelineTests: XCTestCase {
         var timeline = LYSVGATimeline(configuration: try configuration(
             fps: 10,
             frameCount: 10,
-            frameRange: 2...6,
+            frameRange: 2 ... 6,
             reverse: true
         ))
 

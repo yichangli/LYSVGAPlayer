@@ -181,7 +181,7 @@ final class LYSVGARemoteDynamicImageTests: XCTestCase {
         await waitForStarts(1, reader: reader)
 
         view = nil
-        for _ in 0..<100 where weakView != nil { await Task.yield() }
+        for _ in 0 ..< 100 where weakView != nil { await Task.yield() }
         if weakView != nil {
             task.cancel()
         }

@@ -115,7 +115,7 @@ private extension LYSVGALocalAssetAcceptanceTests {
     func frameSamples(frameCount: Int) -> [Int] {
         let sampleCount = min(frameCount, 7)
         guard sampleCount > 1 else { return [0] }
-        return (0..<sampleCount).map { index in
+        return (0 ..< sampleCount).map { index in
             index * (frameCount - 1) / (sampleCount - 1)
         }
     }
